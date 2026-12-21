@@ -4,149 +4,152 @@
 
 English | [简体中文](./README-CN.md)
 
-## A powerful anti rootkit toolkit
+## Overview
 
-AntiSpy is a free but powerful anti virus and rootkits toolkit.
+AntiSpy is a free Windows toolkit for detecting and removing malware, including rootkits. Its kernel-mode driver helps you find hidden processes, files, and kernel modules that other security tools may miss.
 
-It offers you the ability with the highest privileges that can detect,analyze and restore various kernel modifications and hooks.
+You can inspect and remove user-mode and kernel-mode hooks, analyze changes to kernel code, and restore the original instructions.
 
-With its assistance,you can easily spot and neutralize malwares hidden from normal detectors.
+## Development Environment
 
-## Development
+* **IDE** — Visual Studio 2008
+* **User interface** — Microsoft Foundation Classes (MFC)
+* **Driver development** — Windows Driver Kit (WDK) 7600
+* **Third-party library** — Codejock Toolkit Pro
 
-* IDE: Visual Studio 2008
-* Userspace: MFC
-* WDK: WDK7600
-* Third-party Library: Codejock toolkit pro
+## Project Structure
 
-## Code Structure
-
-```shell
+```text
 AntiSpy_Root_Dir
 ├── LICENSE
 ├── README.md
-├── doc                             (AntiSpy introduction files)
+├── doc                             (Documentation and release notes)
 │   ├── Readme.txt
 │   └── 说明.txt
 ├── icon
 │   └── icon.ico
 ├── src
-│   ├── Antispy                     (AntiSpy main project)
-│   │   ├── Common                  (The common structs&defines,used by userspace&kernel)
-│   │   ├── SpyHunter               (Userspace project,written in MFC)
-│   │   ├── SpyHunter.sln           (VS2008 solution file)
-│   │   └── SpyHunterDrv            (Kernel project)
-│   └── ResourceEncrypt             (Encryption tool project)
-│       ├── ResourceEncrypt         (Encrypt driver and other resources)
-│       ├── ResourceEncrypt.sln     (VS2008 solution file)
+│   ├── Antispy                     (Main AntiSpy project)
+│   │   ├── Common                  (Shared headers and data structures for the application and driver)
+│   │   ├── SpyHunter               (MFC application)
+│   │   ├── SpyHunter.sln           (Visual Studio 2008 solution)
+│   │   └── SpyHunterDrv            (Kernel-mode driver)
+│   └── ResourceEncrypt             (Resource encryption tool)
+│       ├── ResourceEncrypt         (Encrypts the driver and other resources)
+│       ├── ResourceEncrypt.sln     (Visual Studio 2008 solution)
 │       └── clear.bat
 └── tools
     ├── ResourceEncrypt.exe
-    └── TestTools.exe               (Used to test the functionality of Antispy)
+    └── TestTools.exe               (Utility for testing AntiSpy features)
 ```
 
 ## Features
 
-Currently,the following features are available(including but not limited to):
-
 ### Process Manager
 
-* Display system process and thread basic informations.
-* Detect hidden processes,threads,process modules.
-* Terminate, suspend and resume processes and threads.
-* View and manipulate process handles,windows and memory regions.
-* View and manipulate process hotkeys,privileges,and timers.
-* Detect and restore process hooks incluing inline hooks,patches,iat and eat hooks.
-* Inject dll,dump process memory.
-* Create debug dump,include mini dump and full dump.
+* View details about running processes and threads.
+* Detect hidden processes, threads, and modules.
+* Terminate, suspend, or resume processes and threads.
+* Inspect and manage handles, windows, and memory regions for each process.
+* View and manage process hotkeys, privileges, and timers.
+* Detect and remove inline hooks and hooks in the import address table (IAT) and export address table (EAT).
+* Detect and revert code patches.
+* Inject DLLs and dump process memory.
+* Create minidumps and full process dumps for debugging.
 
 ### Kernel Module Viewer
 
-* Display kernel module basic information,include image base,size,driver object,and so on.
+* View each module's base address, size, and driver object.
 * Detect hidden kernel modules.
 * Unload kernel modules.
-* Dump kernel image memory.
-* Display and delete system driver service informations.
+* Dump kernel module images from memory.
+* View driver service details.
+* Delete driver files and their associated service entries in the registry.
 
 ### Hook Detector
 
-* Detect and restore SSDT,Shadow SSDT,sysenter and int2e hooks.
-* Detect and restore FSD and keyboard disptach hooks.
-* Detect and restore kernel code hooks including kernel inline hooks,patches,iat and eat hooks.
-* Detect and restore message hooks,both global and local.
-* Detect and restore kernel ObjectType hooks.
-* Display Interrupt Descriptor Table(IDT).
+* Detect and remove hooks in the System Service Descriptor Table (SSDT) and the shadow SSDT.
+* Detect and remove hooks in the `SYSENTER` and `INT 0x2E` system call paths.
+* Check file system and keyboard drivers for hooks and restore the original dispatch routines.
+* Detect and remove inline, IAT, and EAT hooks in kernel modules.
+* Detect and revert patches to kernel code.
+* Find and remove global and thread-specific Windows message hooks.
+* Detect and remove hooks in the callbacks for kernel object types.
+* View the Interrupt Descriptor Table (IDT).
 
-### Other Kernel Information Viewer
+### Other Kernel Information
 
-* View and remove kernel notifications.
-* View filters for common devices include disk,volume,keyboard and network devices. 
-* View IO timers,DPC timers,system threads,and so on.
+* View and remove kernel notification callbacks.
+* View filter drivers for disks, volumes, keyboards, and network adapters.
+* Inspect I/O timers, deferred procedure call (DPC) timers, and system threads.
 
 ### Registry Manager
 
-* View and edit system registry.
-* Detect hidden registry entries using live registry hive analysis.
+* View and edit the Windows registry.
+* Analyze live registry hives to detect hidden entries.
 
 ### File Manager
 
-* Display file basic information,include file name,size,attributes,and so on.
+* View file names, sizes, and attributes.
 * Detect hidden files.
 * View and delete locked files and folders.
 
 ### Service Manager
 
-* Display system services basic informations.
-* Control services status.
-* Modify services startup type.
+* View details about Windows services.
+* Start, stop, or restart services.
+* Change the startup type of individual services.
 
 ### Autorun Manager
 
-* Display almost all kinds of system autorun types.
-* Enable,disable or permanently delete autoruns.
+* List programs and services that run automatically at startup or sign-in.
+* Enable, disable, or permanently delete startup entries.
 
 ### Network Viewer
 
-* Display current network connections,include TCP and UDP informations.
-* View and delete IE plugins and context menu.
-* Display winsock providers(LSP).
-* View and edit hosts file.
+* View active TCP connections and UDP endpoints.
+* View and remove Internet Explorer add-ons and context menu entries.
+* List Winsock layered service providers (LSPs).
+* View and edit the `hosts` file.
 
 ### Other Tools
 
-* Hex Editor - View and edit memory,include ring3 process memory and ring0 system memory.
-* Disassembler - Like OllyDBG,support ring3 process memory and ring0 system memory.
+* **Hex editor** — View and edit user-mode process memory (ring 3) and kernel memory (ring 0).
+* **Disassembler** — Disassemble code in process and kernel memory using an OllyDbg-style interface.
 
 ### Settings
 
-* Custom color settings.
+* Customize the colors AntiSpy uses to highlight items in the interface.
 
-## User Interfaces
+## Screenshots
 
 **Process Tree**
-![avatar](images/process_tree.png)
+
+![AntiSpy showing running processes in a tree view](images/process_tree.png)
 
 **Process Menu**
-![avatar](images/process_menu.png)
 
-**Network**
-![avatar](images/network.png)
+![Context menu for a selected process](images/process_menu.png)
+
+**Network Viewer**
+
+![Network connections in AntiSpy](images/network.png)
 
 **File Manager**
-![avatar](images/file_manager.png)
 
-**AutoRun Manager**
-![avatar](images/autorun.png)
+![Files and folders in the AntiSpy file manager](images/file_manager.png)
 
-## Contact Me
+**Autorun Manager**
 
-Email: zhenfei.mzf@gmail.com
+![Windows startup entries in AntiSpy](images/autorun.png)
 
-If you have any need,please feel free to contact with me.
+## Contact
+
+If you have questions or suggestions about AntiSpy, email me at <zhenfei.mzf@gmail.com>.
 
 ## License
 
-Copyright (c) [2010-2019] zhenfei.mzf@gmail.com rights reserved.
+Copyright (c) 2010–2027 zhenfei.mzf@gmail.com. All rights reserved.
 
 AntiSpy is licensed under the Mulan PSL v1.
 You can use this software according to the terms and conditions of the Mulan PSL v1.
