@@ -1,0 +1,24 @@
+doc/Readme.txt
+  s_c0c5cae12b8de4::t_bab5fd33d8f14c 152,166,179,242-243,271
+  s_c0c5cae12b8de4::t_fa7e4e60942fb7 1-3,5-11,15,17-19,23-30,36-40,42-45,47-51,56-68,72-142,147,149-151,153-158,161-165,167-174,177-178,180-193,197-204,208-218,221-235,238-241,244-251,254-270,272-274,276-277
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "56513a66a60fe0b8a61d9efde03c15cd2f18be96",
+  "prompts": {},
+  "sessions": {
+    "s_c0c5cae12b8de4": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2965d-739a-78c2-b04d-cdbcbac634cd",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "陵轩 <zhenfei.mzf@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_bab5fd33d8f14c": 4,
+    "t_fa7e4e60942fb7": 4
+  }
+}
