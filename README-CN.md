@@ -151,7 +151,7 @@ AntiSpy_Root_Dir
 
 ## 联系我
 
-QQ：2059233565
+QQ：454858525
 
 邮箱：zhenfei.mzf@gmail.com
 
@@ -162,9 +162,3 @@ QQ：2059233565
 ## 开源协议
 
 基于 [木兰宽松许可证](https://license.coscl.org.cn/MulanPSL/) 进行开源。
-
-## 捐赠
-
-作者这么辛苦，不捐赠个肉夹馍说不过去吧。
-
-![avatar](donate/WeChat.png)  ![avatar](donate/AliPay.png)
